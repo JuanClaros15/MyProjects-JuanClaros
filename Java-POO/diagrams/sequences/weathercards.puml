@@ -1,0 +1,45 @@
+@startuml weather
+autonumber
+
+actor Tester
+participant "UsingWeatherCards" as Test
+participant Player
+participant Hand
+participant Board
+participant Melee
+participant Siege
+participant Climate
+participant Section
+participant Score
+
+Tester -> Test : usingClimateSpecialCard()
+
+Test -> Hand : addCard(arachas)
+Test -> Hand : addCard(cyclops)
+
+Test -> Player : playCard(0, board, "")
+Player -> Hand : playCard(0)
+Hand --> Player : Arachas
+Player -> Board : addCardToPlayerField(Arachas, Player)
+
+Test -> Player : playCard(0, board, "")
+Player -> Hand : playCard(0)
+Hand --> Player : Cyclops
+Player -> Board : addCardToPlayerField(Cyclops, Player)
+
+Test -> Hand : addCard(climate)
+
+Test -> Player : playCard(0, board, "")
+Player -> Hand : playCard(0)
+Hand --> Player : Climate
+Player -> Climate : applyInBoard(board)
+Climate -> Board : getAllPlayerFields()
+Board -> Player : getPlayerField()
+Climate -> Section : applyClimateEffect()
+
+Test -> Board : getPlayerScore(player1)
+Board --> Test : Score(1)
+Test -> Board : getPlayerScore(player2)
+Board --> Test : Score(11)
+
+@enduml

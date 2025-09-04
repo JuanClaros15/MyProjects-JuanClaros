@@ -1,0 +1,227 @@
+@startuml Diagrama de Clases
+
+skinparam monochrome true
+hide circle
+skinparam classAttributeIconSize 0
+
+title TP2 - Gwent V3 Grupo 11
+
+class GameBuilder {
+    - deckBuilder: DeckBuilder
+    - handBuilder: HandBuilder
+    + buildGame(namePlayer1: String, selectedDeck1: String, namePlayer2: String, selectedDeck2: String ): Game
+}
+
+class DeckBuilder {
+    - deckJson: JsonObjet
+    + buildDeck(deckKey: String): Deck
+}
+
+class DeckLoader {
+    + loadDeck(deckJson: JsonObject, name: String)
+}
+
+class CardFactory {
+    + createUnitCard(json: JsonObject): Unit
+    + createSpecialCard(json: JsonObject): Special
+}
+
+class ModifierFactory {
+    + create(type: String): Modifier
+}
+
+class HandBuilder {
+    + buildHand(deck: Deck) :
+}
+
+class Game {
+    - player1: Player
+    - player2: Player
+    - board: Board
+    - currentRound: Round
+    - roundNumber: int
+    + startRound()
+    + getWinner(): Player
+
+}
+
+class Round {
+    - orderTurns: List<Player>
+    - currentPlayerIndex: int 
+    - board: Board
+    + playerPassTurn()
+    + nextTurn()
+    + roundWinner()
+}
+
+class Board {
+    - playerField1: PlayerField
+    - playerField2: PlayerField
+    + addCardToPlayerField(card: Unit, player: Player)
+    + applyScorchedEarthEffect()
+    + clearFields()
+    + getOponentField(player: Player): PlayerField
+}
+
+class Section {
+    - unitCards: List<Unit>
+    - states: List<SectionState>
+    + addCard(card: Unit)
+    + addState(state: SectionState)
+    + removeState()
+    + applyClimateEffect()
+    + applyMoraleBoostEffect()
+    + reapplyEffects()
+    + clear()
+    - addPassiveModifiers(unit: Unit)
+}
+
+class MeleeField {
+    + addCard(card: Unit)
+} 
+
+class RangeField {
+    + addCard(card: Unit)
+}
+
+class SiegeField {
+    + addCard(card: Unit)
+}
+
+
+interface SectionState <<interface>>{
+    + apllyEffectToUnitCards(unitCards: List<Unit>)
+}
+
+class ClimateState {
+    + apllyEffectToUnitCards(unitCards: List<Unit>)
+}
+
+class NormalState {
+    + apllyEffectToUnitCards(unitCards: List<Unit>)
+}
+
+class MoraleBoostState {
+    + apllyEffectToUnitCards(unitCards: List<Unit>)
+}
+
+class Player {
+    - deck: Deck
+    - hand: Hand
+    - discardPile: DiscardPile
+    - name: String
+    - roundWon: Int
+    - hasPass: Boolean
+    + drawCard()
+    + playCard(index: int, board: Board): Card
+    + replaceCards(cardsToReplace: List<Card>)
+    + addToDiscardPile(card Card)
+    + passTurn()
+    + winRound()
+    + selectedUnitFromDiscardPile(discardUnits: List<Unit>): Unit
+}
+
+class Score {
+    - staticValue: int
+    + add(score: int)
+    + addScore(score: Score)
+    + equals(score: Score)
+}
+
+abstract class CardsContainer {
+    - cards: List<Card>
+    + addCard(card: Card)
+    + removeCard(num: int)
+    + removeSpecificCard(card: Card)
+    + size()
+}
+
+class Deck {
+    - name: String
+    + draw(): Card
+    + shuffle()
+}
+
+class Hand {
+    + playCard(index: int): Card
+}
+
+class DiscardPile {
+    + resetDiscardPile(hand: Hand)
+}
+
+abstract class Card {
+    - name: String
+}
+
+abstract class Unit {
+    - baseScore: Int
+    - score: Int
+    - type: String
+    - modifier: Modifier 
+    + compareType(Unit: unit): Boolean
+    + playIn(PlayerField: playerField)
+    + reducePointsToOne()
+    + applyBasePoints()
+}
+
+abstract class Special {
+    # owner: Player
+    - description: String
+    + applyInBoard(board: Board)
+}
+
+class PlayerField {
+    - player: Player
+    - meleeField: Section
+    - rangeField: Section
+    - siegeField: Section
+    + addCardInSection(card: Unit)
+    + getSectionsScore(): Score
+    + isThePlayerField(player: Player): Boolean
+    + applyMoraleBoostToSection(sectionName: String)
+    + discardCards(cards: List<Card>)
+    + clear()
+}
+
+GameBuilder --> Game
+GameBuilder --> DeckBuilder
+GameBuilder --> HandBuilder
+DeckBuilder --> Deck
+DeckBuilder ..> DeckLoader
+DeckLoader ..> CardFactory
+CardFactory ..> ModifierFactory
+HandBuilder --> Hand
+Game *-- "2" Player
+Game *-- Board
+Game --> Round
+
+Board   *-- PlayerField
+PlayerField --> "3" Section
+Section <|-- MeleeField
+Section <|-- RangeField
+Section <|-- SiegeField
+Section --> Unit
+Section --> Special
+Section  ..> Score
+Section --> SectionState
+SectionState <|.. ClimateState
+SectionState <|.. NormalState
+SectionState <|.. MoraleBoostState
+
+PlayerField ..> Score
+Player  --> "3" CardsContainer
+
+CardsContainer <|-- DiscardPile
+CardsContainer <|-- Deck
+CardsContainer <|-- Hand
+
+Deck *-- "*" Card
+Hand *-- "0..*" Card
+DiscardPile *-- "0..*" Card
+
+Card <|-- Unit
+Card <|-- Special
+
+@enduml
+

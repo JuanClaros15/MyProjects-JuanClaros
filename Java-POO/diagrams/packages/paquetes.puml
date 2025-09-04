@@ -1,0 +1,110 @@
+@startuml DiagramaDePaquetes
+
+skinparam monochrome true
+hide circle
+skinparam classAttributeIconSize 0
+package algo3 {
+  class Main
+  package model {
+    package Card {
+      class Card
+      package Special {
+        class Special
+        class ScorchedEarth
+        class MoraleBoost
+        package Weather {
+          class ClearClimate
+          class Climate
+        }
+      }
+      package Unit {
+        class Unit
+        class Melee
+        class Range
+        class Siege
+      }
+      package Modifier {
+        class Modifier
+        class Basic
+        class AddBaseValue
+        class Agile
+        class Bonded
+        class Legend
+        class Medic
+        class Spy
+        class AffectedByPassive
+      }
+    }
+
+    package Builders {
+      class DeckBuilder
+      class GameBuilder
+      class HandBuilder
+      class DeckLoader
+      class CardFactory
+      class ModifierFactory
+    }
+
+    package Section {
+      class Section
+      class MeleeField
+      class RangeField
+      class SiegeField
+      class PlayerField
+      package State {
+        class SectionState
+        class ClimateState
+        class NormalState
+        class MoraleBoostState
+      }
+    }
+
+    package CardsContainer {
+      class CardsContainer
+      class Deck
+      class Hand
+      class DiscardPile
+    }
+
+    class Board
+    class Game
+    class Round
+    class Player
+    class Score
+    class ExcessCardsHand
+    class InvalidDeck
+  }
+
+  package controllers {
+    class AlertController
+  }
+
+  package views {
+    class App
+    package gameViews {
+      class BoardView
+      class PlayerView
+    }
+    package cards {
+      class HandView
+      class SpecialCardView
+      class UnitCardView
+    }
+    package scenes {
+      class AddPlayersScene
+      class GameScene
+      class GeneralScene
+      class InfoScene
+    }
+    package general {
+      class TitleView
+      class ButtonView
+      class AlertView
+    }
+    package menu {
+      class MenuScene
+    }
+  }
+}
+
+@enduml

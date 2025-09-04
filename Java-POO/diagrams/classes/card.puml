@@ -1,0 +1,146 @@
+@startuml Diagrama de Clases
+
+skinparam monochrome true
+hide circle
+skinparam classAttributeIconSize 0
+left to right direction
+
+title TP2 - Cards
+
+abstract class Card {
+    - name: String
+}
+
+abstract class Unit {
+    - baseScore: Int
+    - score: Int
+    - type: String
+    - modifier: Modifier 
+    + compareType(Unit: unit): Boolean
+    + playIn(PlayerField: playerField)
+    + reducePointsToOne()
+    + applyBasePoints()
+}
+
+abstract class Special {
+    # owner: Player
+    - description: String
+    + applyInBoard(board: Board)
+}
+
+class Melee {
+    + playIn(PlayerField: playerField)
+}
+
+class Range {
+    + playIn(PlayerField: playerField)
+}
+
+class Siege {
+    + playIn(PlayerField: playerField)
+}
+
+class Climate {
+    - affectedSections: List<extends Section>
+    + applyInBoard(board: Board): void
+    - applyClimateEffectTo(field: PlayerField
+}
+
+class ClearClimate {
+    + applyInBoard(boards:Board): void
+}
+
+class MoraleBoost {
+    + applyInBoard(board: Board): void
+}
+
+class ScorchedEarth {
+    + applyInBoard(board: Board): void
+}
+
+abstract class Modifier{
+
+     + isLegendary(): Boolean
+     + requiresAction(): Boolean
+     + applyPassive(unit: Unit, unitCards:  List<Unit>)
+     + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+
+interface AffectedByPassive <<interface>> {
+    + isAffectedByPassive(unit: Unit) : Boolean
+    + markAffectedByPassive(unit: Unit)
+    + resetAffectedUnits()
+}
+
+
+class AddBaseValue extends Modifier implements AffectedByPassive{
+    - affectedUnits: List<Unit>
+    + isLegendary(): Boolean
+    + requiresAction(): Boolean
+    + applyPassive(unit: Unit, unitCards:  List<Unit>)
+    + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+class Bonded extends Modifier implements AffectedByPassive {
+    - affectedUnits: List<Unit>
+    + isLegendary(): Boolean
+    + requiresAction(): Boolean
+    + applyPassive(unit: Unit, unitCards:  List<Unit>)
+    + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+
+class Agile extends Modifier{
+    + isLegendary(): Boolean
+    + requiresAction(): Boolean
+    + applyPassive(unit: Unit, unitCards:  List<Unit>)
+    + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+class Basic extends Modifier{
+    + isLegendary(): Boolean
+    + requiresAction(): Boolean
+    + applyPassive(unit: Unit, unitCards:  List<Unit>)
+    + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+
+class Legend extends Modifier{
+    + isLegendary(): Boolean
+    + requiresAction(): Boolean
+    + applyPassive(unit: Unit, unitCards:  List<Unit>)
+    + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+class Medic extends Modifier{
+    + isLegendary(): Boolean
+    + requiresAction(): Boolean
+    + applyPassive(unit: Unit, unitCards:  List<Unit>)
+    + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+class Spy extends Modifier{
+    + isLegendary(): Boolean
+    + requiresAction(): Boolean
+    + applyPassive(unit: Unit, unitCards:  List<Unit>)
+    + applyActive(unit: Unit, board: Board, player: Player, section: Section)
+}
+
+Card <|-- Unit
+Card <|-- Special
+
+Modifier --> Unit
+Modifier --> Section
+Medic --> DiscardPile
+
+Unit <|-- Melee
+Unit <|-- Range
+Unit <|-- Siege
+
+Special <|-- Climate
+Special <|-- ClearClimate
+Special <|-- MoraleBoost
+Special <|-- ScorchedEarth
+
+@enduml

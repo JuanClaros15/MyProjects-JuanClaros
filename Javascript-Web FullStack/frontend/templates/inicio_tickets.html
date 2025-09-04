@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/41e6259da8.js" crossorigin="anonymous"></script>
+    <meta name="description" content="inicio2">
+    <title>Inicio-tickets</title>
+    <link rel="stylesheet" href="../static/pagina.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+</head>
+<body>
+    <header class="seccion-superior">
+        <div class="contenedor-superior">
+            <h1>
+                <a href="{{ url_for('inicio') }}">Inicio</a>
+                <span>&gt;</span>
+                Sistemas
+            </h1>
+            <div class="contenedor-boton">
+                <!--<button class="btn" id="añadir-ticket">Agregar Ticket <i class="fas fa-ticket-alt"></i></button>-->
+                <form method="POST"  action="{{ url_for('logout') }}">
+                    <button class="cerrar-sesion" type="submit"><i class="fa-solid fa-right-to-bracket"></i></button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <div class="inicio-container">
+        <h2>¿con que quieres continuar?</h2>
+        <div class="button-container">
+            <button class="button" id="añadir-ticket">Enviar un Ticket</button>
+            <a href="{{ url_for('pagina_principal') }}" class="button">Ver mis Tickets</a>
+        </div>
+    </div>
+    <div id="ventana-agregar" class="ventana-emergente">
+        <div class="contenido-ventana">
+            <span class="close" onclick="cerrar_ventana_agregar()">&times;</span>
+            <h2>Agregar Nuevo Ticket</h2><br>
+            <form id="formulario-agregar" class="formulario-agregar">
+                <p><strong>Inconveniente:</strong> </p>
+                <input type="text" id="titulo" name="titulo" maxlength="35" required autocomplete="off"><br>
+                <p><strong>Responsable del ticket:</strong> </p>
+                <input type="text" id="responsable" name="responsable" maxlength="35" required autocomplete="off"><br>
+                <p><strong>Descripción del Problema:</strong> </p>
+                <textarea id="descripcion" name="descripcion" rows="4" maxlength="1000" required autocomplete="off"></textarea><br>
+                <p><strong>Prioridad del Problema</strong> </p>
+                <select id="prioridad" class="select-complejidad">
+                    <option value="baja">Baja</option>
+                    <option value="media">Media</option>
+                    <option value="alta">Alta</option>
+                </select><br>
+                <button type="submit" class="crear-ticket" id="crear-ticket">Crear Ticket</button>
+            </form>
+        </div>
+    </div>
+    <script>
+
+        function mostrar_ventana_agregar() {
+            var ventana_agregar = document.getElementById('ventana-agregar');
+            ventana_agregar.style.display = 'block';
+        }
+
+        // Función para cerrar la ventana de agregar ticket
+        function cerrar_ventana_agregar() {
+            var ventana_agregar = document.getElementById('ventana-agregar');
+            ventana_agregar.style.display = 'none';
+        }
+
+        // Event listener para el botón "Agregar Ticket"
+        document.querySelector('#añadir-ticket').addEventListener('click', function() {
+            mostrar_ventana_agregar();
+        });
+
+        document.getElementById('formulario-agregar').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            var titulo = document.getElementById('titulo').value;
+            var responsable = document.getElementById('responsable').value;
+            var descripcion = document.getElementById('descripcion').value;
+            var prioridad = document.getElementById('prioridad').value;
+
+            fetch('/ticket', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    titulo: titulo,
+                    responsable: responsable,
+                    descripcion: descripcion,
+                    prioridad: prioridad
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error en la creación del ticket');
+                }
+                return response.json();
+            })
+            .then(data => {
+
+                console.log('Ticket creado:', data);
+                cerrar_ventana_agregar();
+                fetch('/tickets')
+                    .then(response => response.json())
+                    .then(data => {
+                        botones_info = data;
+                        generar_botones();
+                    });
+                document.getElementById('formulario-agregar').reset();
+            })
+            .catch(error => {
+                console.error('Error al crear el ticket:', error);
+                alert('Error al crear el ticket. Revisa la consola para más detalles.');
+            });
+        });
+
+
+    </script>
+</body>
+</html>

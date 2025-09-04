@@ -1,0 +1,209 @@
+\documentclass[titlepage,a4paper]{article}
+
+\usepackage{a4wide}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,bookmarksopen=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fancyhdr}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinelanguage{Smalltalk}{
+  morekeywords={self, super, true, false, nil},
+  sensitive=true,
+  morestring=[b]',
+}
+
+\lstset{
+  language=Smalltalk,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  frame=single,
+  captionpos=b,
+  tabsize=2,
+  breaklines=true,
+  breakatwhitespace=false
+}
+
+\pagestyle{fancy} % Encabezado y pie de página
+\fancyhf{}
+\fancyhead[L]{TP2 - Grupo 11}  % CAMBIAR NOMBRE
+\fancyhead[R]{Algoritmos y Programación III - FIUBA}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\begin{titlepage}
+	\hfill\includegraphics[width=6cm]{img/logofiuba.jpg}
+    \centering
+    \vfill
+    {\Huge \textbf{Trabajo Práctico 2 — Gwent}}\\[1cm]
+    {\Large [7507/9502] Algoritmos y Programación III\\
+    Primer cuatrimestre de 2025}
+    \vfill
+{\LARGE
+    \begin{tabular}{ | l | l | l | l | }
+      \hline
+      \textbf{Alumno} & \textbf{Padrón} & \textbf{Email} \\ \hline
+      Claros, Juan Ruben & 111254 & jclaros@fi.uba.ar \\ \hline
+      Mendoza, Carlos Franco & 111758 & cfmendoza@fi.uba.ar  \\ \hline
+      Perez, Salvador & 110198 & sperezm@fi.uba.ar  \\ \hline
+      Provost, Valentin & 111537 & vprovost@fi.uba.ar  \\ \hline
+  	\end{tabular}
+}
+    \vfill
+\end{titlepage}
+
+
+\tableofcontents % Índice general
+\newpage
+
+\section{Introducción}\label{sec:intro}
+El presente informe reune la documentación de la solución del segundo trabajo práctico de la materia Algoritmos y Programación III que consiste en desarrollar un algoritmo en Java sobre el minijuego de cartas Gwent utilizando los conceptos del paradigma de la orientación a objetos e interfaces graficas vistos hasta ahora en el curso.
+
+\section{Supuestos}\label{sec:intro}
+Como primer supuesto, el flujo juego se va a tomar por turnos, donde se da aleatoriamenta quien comienza a tirar las cartas, ese jugador tira una carta, luego le toca al siguiente jugador y tira una carta, se sigue asi hasta que el/los jugadores se queden sin cartas o pasen su turno, una vez pasen su turno se da como finalizada la ronda para ese jugador. Se toman los datos del gwent.json tal cual, las cartas de unidad vienen con 1 solo modificador, las cartas de clima todas hacen el mismo efecto, cambia el area de efecto que tienen que viene dado en el archivo.
+
+Con respecto a los modificadores, se asumió como supuesto de diseño que cada modificador puede tener dos tipos de comportamiento: uno pasivo y otro activo.
+
+    El efecto pasivo se aplica automáticamente al momento de colocar la unidad en el tablero, sin intervención del jugador.
+
+    El efecto activo requiere una decisión o acción explícita del jugador al momento de jugar la carta, y por lo tanto se invoca de forma directa.
+
+Para lograr esto, cada modificador implementa un método requiresAction() que indica si se debe invocar el comportamiento activo o el pasivo.
+
+\section{Diagrama de Paquetes}\label{sec:diagramasdeclase}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth, height=0.8\textheight]{img/paquetes.png}
+\caption{\label{fig:class01}Diagrama de Paquetes del modelo del Proyecto.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth, height=0.9\textheight]{img/paquetes2.png}
+\caption{\label{fig:class01}Diagrama de Paquetes de vistas y controladores del Proyecto.}
+\end{figure}
+
+
+\section{Diagramas de clase}\label{sec:diagramasdeclase}
+% Uno o varios diagramas de clases mostrando las relaciones estáticas entre las clases.  Puede agregarse todo el texto necesario para aclarar y explicar su diseño. Recuerden que la idea de todo el documento es que quede documentado y entendible cómo está implementada la solución.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth, height=0.8\textheight]{img/gwent.png}
+\caption{\label{fig:class01}Diagrama de Clases General del Modelo.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight]{img/card.png}
+\caption{\label{fig:class01}Diagrama de Clases del Apartado de Cartas.}
+\end{figure}
+
+\newpage
+
+\section{Diagramas de secuencia}\label{sec:diagramasdesecuencia}
+% Mostrar las secuencias interesantes que hayan implementado. Pueden agregar texto para explicar si algo no queda claro.
+
+Se hicieron los diagramas de secuencia sobre algunos test y funcionalidades clave del juego.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, height=0.7\textheight]{img/GameBuilder.png}
+\caption{\label{fig:seq02}Diagrama de Secuencia sobre el metodo buildGame y la creacion de los mazos mediante el archivo.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, height=0.8\textheight]{img/Logger.png}
+\caption{\label{fig:seq01}Diagrama de Secuencia del test integrador logger, simulando el juego de cartas de 2 jugadores.}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth, height=0.7\textheight]{img/weather.png}
+\caption{\label{fig:seq02}Diagrama de Secuencia del test sobre el uso de una carta especial de clima.}
+\end{figure}
+
+\section{Detalles de Implementación}
+
+\subsection{Estrategias para resolver puntos conflictivos}
+
+Durante el desarrollo del trabajo práctico se identificaron varios puntos críticos que requirieron decisiones de diseño cuidadosas:
+
+\begin{itemize}
+    \item \textbf{Representación flexible de cartas (Unit, Special, Modifier):} 
+    Se modelaron las cartas utilizando una jerarquía de clases que parte de una clase abstracta \texttt{Card}. De esta heredan \texttt{Unit} y \texttt{Special}, y los modificadores como \texttt{Legendary} o \texttt{Medic} extienden de una interfaz \texttt{Modifier}. Esto permitió encapsular la lógica específica sin romper el principio de responsabilidad única.
+
+    \item \textbf{Lectura de datos desde JSON:} 
+    Para instanciar correctamente los distintos tipos de cartas a partir de un archivo JSON, se implementó el patrón \textit{Factory}, facilitando la extensión del sistema sin modificar código existente.
+
+    \item \textbf{Construcción del juego completo:} 
+    Se utilizó el patrón \textit{Facade} mediante la clase \texttt{GameBuilder}, que oculta la complejidad de construcción del juego (jugadores, mazos, manos) y expone una única interfaz para su creación.
+
+    \item \textbf{Efectos especiales en el tablero:} 
+    Se aplicó el patrón \textit{State} con clases como \texttt{ClimateState} y \texttt{NormalState}, que permiten a cada sección del tablero modificar su comportamiento sin depender de condicionales extensos.
+
+    \item \textbf{Flujo de la partida:} 
+    El juego se estructuró con clases \texttt{Game} y \texttt{Round} cada una con responsabilidad clara, facilitando el desarrollo y pruebas del flujo de juego.
+\end{itemize}
+
+\subsection{Justificación: Herencia vs. Delegación}
+
+\begin{itemize}
+    \item \textbf{Herencia:} Se utilizó cuando las entidades compartían estructura y comportamiento. Por ejemplo, \texttt{Unit} y \texttt{Special} heredan de \texttt{Card}. Los efectos especiales como \texttt{MoraleBoost} o \texttt{Climate} también heredan de \texttt{Special}, una clase abstracta común.
+    
+    \item \textbf{Delegación:} Se empleó en la aplicación de efectos. Por ejemplo, los modificadores delegan la ejecución de su efecto en métodos de \texttt{Board} o \texttt{Section}, evitando acoplamiento y favoreciendo la reutilización.
+\end{itemize}
+
+\subsection{Principios de diseño aplicados}
+
+\begin{itemize}
+    \item \textbf{SRP (Single Responsibility Principle):} Cada clase tiene una única responsabilidad: \texttt{DeckBuilder} crea mazos, \texttt{HandBuilder} genera las manos, etc.
+    
+    \item \textbf{OCP (Open/Closed Principle):} El sistema puede extenderse con nuevos tipos de cartas o efectos sin modificar código existente, gracias al uso de clases abstractas e interfaces.
+    
+    \item \textbf{DIP (Dependency Inversion Principle):} Las clases de alto nivel como \texttt{GameBuilder} dependen de abstracciones, no de clases concretas.
+    
+    \item \textbf{LSP (Liskov Substitution Principle):} Las subclases como \texttt{MoraleBoost} o \texttt{Doctor} pueden ser usadas donde se espera un \texttt{Modifier} sin alterar el comportamiento esperado.
+\end{itemize}
+
+\subsection{Patrones de diseño utilizados}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|p{8cm}|}
+\hline
+\textbf{Patrón} & \textbf{Uso} & \textbf{Justificación} \\
+\hline
+\textit{Factory} & Creación de cartas desde JSON & Permite instanciar dinámicamente cartas diferentes según sus atributos, facilitando la extensión. \\
+\hline
+\textit{Facade} & Clase \texttt{GameBuilder} & Simplifica la construcción del juego al ocultar detalles internos. \\
+\hline
+\textit{State} & \texttt{ClimateState}, \texttt{NormalState} & Permite modificar el comportamiento de una sección sin condicionales. \\
+\hline
+\textit{Strategy (parcial)} & \texttt{Modifier} & Cada modificador tiene su lógica propia, intercambiable sin modificar otras clases. \\
+\hline
+\textit{Composite} & \texttt{Hand}, \texttt{Deck}, \texttt{DiscardPile} & Tratan conjuntos de cartas de manera uniforme como colecciones. \\
+\hline
+\textit{Double Dispatch} & \texttt{Unit}, \texttt{Section}, & Cada carta conoce su comportamiento, pero es la sección la que valida si puede ser jugada en ella. \\
+\hline
+\end{tabular}
+\caption{Resumen de patrones de diseño utilizados}
+\end{table}
+
+
+\end{document}

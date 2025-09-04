@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JsonMessageRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tp2</a> &gt; <a href="index.source.html" class="el_package">edu.fiuba.algo3.repositorios</a> &gt; <span class="el_source">JsonMessageRepository.java</span></div><h1>JsonMessageRepository.java</h1><pre class="source lang-java linenums">package edu.fiuba.algo3.repositorios;
+
+import edu.fiuba.algo3.model.Message;
+import edu.fiuba.algo3.model.MessageRepository;
+import edu.fiuba.algo3.model.MessagesFileInvalid;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+public class JsonMessageRepository implements MessageRepository {
+    public static final String MESSAGES_KEY = &quot;messages&quot;;
+    public static final String MESSAGE_ES_CONTENT = &quot;esContent&quot;;
+    public static final String MESSAGE_US_CONTENT = &quot;usContent&quot;;
+    private final BufferedReader jsonBuffer;
+
+<span class="nc" id="L23">    public JsonMessageRepository(String path) {</span>
+<span class="nc" id="L24">        ClassLoader classLoader = getClass().getClassLoader();</span>
+
+<span class="nc" id="L26">        InputStream inputStream = classLoader.getResourceAsStream(path);</span>
+<span class="nc" id="L27">        InputStreamReader streamReader = new InputStreamReader(inputStream, StandardCharsets.UTF_8);</span>
+<span class="nc" id="L28">        jsonBuffer = new BufferedReader(streamReader);</span>
+<span class="nc" id="L29">    }</span>
+
+    @Override
+    public List&lt;Message&gt; load() {
+<span class="nc" id="L33">        JSONArray messages = getJsonMessageArray();</span>
+
+<span class="nc" id="L35">        return getAllMessagesFrom(messages);</span>
+    }
+
+    private JSONArray getJsonMessageArray() {
+        try {
+<span class="nc" id="L40">            JSONParser parser = new JSONParser();</span>
+<span class="nc" id="L41">            JSONObject wholeJson = (JSONObject) parser.parse(jsonBuffer);</span>
+<span class="nc" id="L42">            return (JSONArray) wholeJson.get(MESSAGES_KEY);</span>
+<span class="nc" id="L43">        } catch (FileNotFoundException e) {</span>
+<span class="nc" id="L44">            throw new MessagesFileInvalid();</span>
+<span class="nc" id="L45">        } catch (ParseException e) {</span>
+<span class="nc" id="L46">            throw new MessagesFileInvalid();</span>
+<span class="nc" id="L47">        } catch (IOException e) {</span>
+<span class="nc" id="L48">            throw new MessagesFileInvalid();</span>
+        }
+    }
+
+    private List&lt;Message&gt; getAllMessagesFrom(JSONArray messages) {
+<span class="nc" id="L53">        List&lt;Message&gt; result = new ArrayList&lt;&gt;();</span>
+
+<span class="nc" id="L55">        Iterator i = messages.listIterator();</span>
+
+<span class="nc bnc" id="L57" title="All 2 branches missed.">        while (i.hasNext()) {</span>
+<span class="nc" id="L58">            result.add(getMessageFrom(i.next()));</span>
+        }
+
+<span class="nc" id="L61">        return result;</span>
+    }
+
+    private Message getMessageFrom(Object next) {
+<span class="nc" id="L65">        JSONObject msgAsJson = (JSONObject) next;</span>
+
+<span class="nc" id="L67">        return new Message(</span>
+<span class="nc" id="L68">                msgAsJson.get(MESSAGE_ES_CONTENT).toString(),</span>
+<span class="nc" id="L69">                msgAsJson.get(MESSAGE_US_CONTENT).toString()</span>
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.2.201808211720</span></div></body></html>

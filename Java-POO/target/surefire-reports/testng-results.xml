@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-06-07T17:49:34 ART" name="Surefire suite" finished-at="2025-06-07T17:49:35 ART" duration-ms="361">
+    <groups>
+    </groups>
+    <test started-at="2025-06-07T17:49:34 ART" name="Surefire test" finished-at="2025-06-07T17:49:35 ART" duration-ms="361">
+      <class name="edu.fiuba.algo3.FirstSubmission.CardPlayedInSectionOfBoardTest">
+        <test-method signature="testPlayerCanPlaceMeleeUnitCardInCorrectSection()[pri:0, instance:edu.fiuba.algo3.FirstSubmission.CardPlayedInSectionOfBoardTest@292158f8]" started-at="2025-06-07T17:49:34 ART" name="testPlayerCanPlaceMeleeUnitCardInCorrectSection" finished-at="2025-06-07T17:49:35 ART" duration-ms="278" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testPlayerCanPlaceMeleeUnitCardInCorrectSection -->
+        <test-method signature="testPlayerCanPlaceRangeUnitCardInCorrectSection()[pri:0, instance:edu.fiuba.algo3.FirstSubmission.CardPlayedInSectionOfBoardTest@292158f8]" started-at="2025-06-07T17:49:35 ART" name="testPlayerCanPlaceRangeUnitCardInCorrectSection" finished-at="2025-06-07T17:49:35 ART" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testPlayerCanPlaceRangeUnitCardInCorrectSection -->
+        <test-method signature="testPlayerCanPlaceSiegeUnitCardInCorrectSection()[pri:0, instance:edu.fiuba.algo3.FirstSubmission.CardPlayedInSectionOfBoardTest@292158f8]" started-at="2025-06-07T17:49:35 ART" name="testPlayerCanPlaceSiegeUnitCardInCorrectSection" finished-at="2025-06-07T17:49:35 ART" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testPlayerCanPlaceSiegeUnitCardInCorrectSection -->
+      </class> <!-- edu.fiuba.algo3.FirstSubmission.CardPlayedInSectionOfBoardTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

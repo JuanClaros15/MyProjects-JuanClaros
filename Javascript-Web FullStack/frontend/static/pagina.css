@@ -1,0 +1,447 @@
+*{
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; 
+}
+
+h1{
+    color: white;
+}
+
+
+h2 {
+    margin-top: 0;
+}
+
+select {
+    width: 300px;
+    font-size: 16px;
+    color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+    appearance: none; 
+    outline: none;
+    background-color: #2957b9;
+    background-image: linear-gradient(45deg, transparent 50%, #ccc 50%),
+                      linear-gradient(135deg, #ccc 50%, transparent 50%);
+    background-position: calc(100% - 20px) calc(1em + 2px),
+                         calc(100% - 15px) calc(1em + 2px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    text-align: center;
+    text-align-last: center;
+}
+
+option{
+    text-align: center;
+}
+
+input[type="text"], textarea {
+    width: 300px;
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+textarea {
+    height: 150px;
+    resize: none; 
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: dodgerblue;
+}
+
+header{
+    display: flex;
+    justify-content: top;
+    align-items: left;
+    width: 100%;
+    min-height: flex;
+}
+
+i{
+    position: flex;
+    color: white;
+    font-size: 2rem;
+    top: 19px;
+    right: 8px;
+}
+
+
+/* PARA DEL BOTON DE AGREGAR TICKETS*/
+.contenedor-superior{
+    padding: 0px 10px 0px 10px;
+    position: relative;
+    width: 100%;
+    background-color: #003366;
+    border: 2px solid black;
+    border-radius: 2px;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenedor-superior strong{
+    font-weight: bold;
+    text-transform: capitalize;
+    font-size: 2.2rem;
+}
+
+.contenedor-superior a {
+    color: #c4c4c4; 
+    text-decoration: none; 
+    transition: color 0.3s ease, transform 0.2s ease; 
+}
+
+.contenedor-superior a:hover {
+    color: #ffffff; 
+    transform: scale(1.1); 
+    text-decoration: underline; 
+}
+
+.contenedor-superior button{
+    padding: 10px;
+    height: 2.5em;
+    width: auto;
+    border-radius: 40px;
+    background: #2957b9;
+    border: 2px solid black;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    font-size: 1.4rem;
+    transition: .4s;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor-superior i{
+    padding: 5px;
+    font-size: 1.2em;
+}
+.contenedor-boton button:hover,
+.contenedor-boton button :focus{
+    background-color: #17238d;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.contenedor-boton{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor-boton .cerrar-sesion{
+    background-color: #e30b0b;
+    text-decoration: none;
+    cursor: pointer;
+    margin-left: 5px;
+}
+.contenedor-boton .cerrar-sesion:hover,
+.contenedor-boton .cerrar-sesion:focus{
+    background-color: #880d0d;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+
+/*METODOS DE ORDENAMIENTO*/
+.contenedor-ordenamiento{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 70px;
+}
+
+.selectores{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.selectores h2{
+    margin: 0px 10px;
+}
+.custom-select{
+    position: relative;
+    display: inline-block;
+}
+.custom-select::after{
+    content: '\25BC'; 
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    pointer-events: none; 
+    font-size: 12px; 
+    color: white;
+}
+
+.selectores select{
+    height: 40px;
+    font-size: 1.5em;
+    border: 2px solid black;
+    background-image: none;
+}
+
+/*CONTENEDOR DE TITULOS*/
+.contenedor-titulos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 0.5fr; /* Misma configuración que los botones */
+    gap: 10px;
+    align-items: center; 
+    text-align: left; 
+    font-weight: bold; 
+    padding: 10px 20px; 
+    border: 2px solid black; 
+    background-color: #f0f0f0; 
+}
+
+.contenedor-titulos h2 {
+    font-size: 2rem;
+}
+/*CONTENEDOR DE TICKETS*/
+
+.contenedor-tickets {
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column; 
+    align-items: stretch; 
+    gap: 10px; 
+    width: 99%;
+}
+
+.contenedor-tickets button {
+    display: grid; 
+    grid-template-columns: 1fr 1fr 1fr 1fr 0.5fr; /* Distribuye las columnas */
+    align-items: center; 
+    gap: 10px; 
+    height: 70px; 
+    border-radius: 15px;
+    background: #ffffff;
+    border: 2px solid black;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    font-size: 1rem; 
+    transition: 0.4s;
+    color: black;
+    padding: 0 20px; 
+    width: 100%; 
+    box-sizing: border-box; 
+    font-size: 1.4rem;
+}
+
+.boton {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    align-items: center;
+    justify-items: start;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+.usuario-boton, .responsable-boton, .estado-ticket-boton, .fecha-creacion-boton {
+    text-align: left;
+    font-size: 1.4rem;
+}
+
+.boton:hover,
+.boton:focus {
+    background-color: #cfcfcf;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mensaje-no-tickets{
+    font-weight: bold;
+    font-size: 50px;
+}
+
+/*VENTANAS EMERGENTES*/
+
+.ventana-emergente {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border: 2px solid black;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+    max-width: 80%;
+    max-height: 80%;
+    overflow-y: auto;
+}
+
+.contenido-ventana {
+    text-align: left;
+}
+
+#info-ticket {
+    margin-bottom: 20px;
+}
+
+#info-ticket p {
+    margin: 5px 0;
+    font-size: 1.5em;
+}
+
+.opcion-ticket {
+    background-color: black;
+    color: white;
+    border: 2px solid black;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: .2s;
+    margin-right: 20px;
+}
+
+.formulario-agregar{
+    display: flex;
+    flex-direction: column;
+}
+.formulario-agregar p{
+    margin: 5px;
+}
+
+.crear-ticket {
+    background-color: black;
+    color: white;
+    border: 2px solid black;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: .2s;
+    margin: 5px;
+}
+
+.select-complejidad {
+    border: 1px solid #ccc;
+    color: black;
+    background-color: white;
+    width: auto;
+    height: 40px;
+    margin: 5px;
+}
+
+.crear-ticket:hover,
+.crear-ticket:focus {
+    background-color: rgb(0, 218, 0);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.opcion-ticket:hover,
+.opcion-ticket:focus {
+    background-color: red;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/*para el inicio*/
+
+.inicio-container {
+    text-align: center;
+    background-color: #ffffff; 
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    width: 100%;
+    max-width: 100%;
+    min-height: 85vh; 
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    padding: 20px; 
+}
+
+.inicio-container h2 {
+    font-size: 3rem; 
+    font-weight: bold; 
+    margin-bottom: 20px; 
+    color: #2b3e74; 
+    text-align: center; 
+}
+
+/* Contenedor de botones */
+.button-container {
+    display: flex;
+    justify-content: center; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin-top: 20px;
+}
+
+/* Estilo de los botones */
+.button {
+    background-color: #ffffff;
+    color: #2b3e74;
+    border: 2px solid #2b3e74;
+    border-radius: 8px;
+    width: 250px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto hover en los botones */
+.button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}

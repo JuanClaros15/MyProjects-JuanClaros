@@ -1,0 +1,66 @@
+@startuml GameBuilder
+autonumber
+
+actor Tester
+participant "GameBuilder" as GB
+participant "DeckBuilder" as DB
+participant "DeckLoader" as DL
+participant "CardFactory" as CF
+participant "ModifierFactory" as MF
+participant "HandBuilder" as HB
+participant "Deck"
+participant "Hand"
+participant "Player"
+participant "Board"
+participant "Game"
+
+Tester -> GB : buildGame(name1, key1, name2, key2)
+
+GB -> DB : buildDeck(key1)
+DB -> DL : loadDeck(json[key1], key1)
+loop por cartas unidad
+    DL -> CF : createUnitCard(jsonCard)
+    CF -> MF : create(modificador)
+    MF --> CF : Modifier
+    CF --> DL : Unit
+end
+loop por cartas especiales
+    DL -> CF : createSpecialCard(jsonCard)
+    CF --> DL : Special
+end
+DL --> DB : Deck1
+
+GB -> DB : buildDeck(key2)
+DB -> DL : loadDeck(json[key2], key2)
+note right of DL
+  (Repetir mismo proceso que key1 para key2)
+end note
+
+DL --> DB : Deck2
+
+GB -> Deck : shuffle()
+GB -> Deck : shuffle()
+
+GB -> HB : buildHand(Deck1)
+loop 10 veces
+    HB -> Deck : draw()
+    Deck --> HB : Card
+    HB -> Hand : addCard(card)
+end
+HB --> GB : Hand1
+
+GB -> HB : buildHand(Deck2)
+loop 10 veces
+    HB -> Deck : draw()
+    Deck --> HB : Card
+    HB -> Hand : addCard(card)
+end
+HB --> GB : Hand2
+
+GB -> Player : new(deck1, hand1, discard1, name1)
+GB -> Player : new(deck2, hand2, discard2, name2)
+
+GB -> Board : new(player1, player2)
+GB -> Game : new(player1, player2, board)
+
+@enduml

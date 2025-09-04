@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/41e6259da8.js" crossorigin="anonymous"></script>
+    <meta name="description" content="inicio">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="../static/pagina.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+</head>
+<body>
+    <header class="seccion-superior">
+        <div class="contenedor-superior">
+            <h1><strong>Inicio</strong> </h1>
+            <div class="contenedor-boton">
+                <!--<button class="btn" id="añadir-ticket">Agregar Ticket <i class="fas fa-ticket-alt"></i></button>-->
+                <form method="POST"  action="{{ url_for('logout') }}">
+                    <button class="cerrar-sesion" type="submit"><i class="fa-solid fa-right-to-bracket"></i></button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <div class="inicio-container">
+        <h2>Bienvenido ¿En qué podemos ayudarle?</h2>
+        <div class="button-container">
+            <a href="{{ url_for('inicio_tickets') }}" class="button">Mantenimiento/Sistemas</a>
+            <a href="#" class="button">Pedido de Insumos (proximamente)</a>
+        </div>
+    </div>
+</body>
+</html>

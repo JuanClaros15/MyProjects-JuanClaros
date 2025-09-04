@@ -1,0 +1,61 @@
+@startuml Logger
+autonumber
+
+actor Tester
+participant "LoggerWithJson" as Test
+participant Game
+participant Round
+participant Player
+participant Board
+participant Card
+participant Unit
+participant Special
+participant Logger
+
+Tester -> Test : testSimulatedGameLogging()
+Test -> Game : gameOver()
+loop while !gameOver
+    Test -> Game : startRound()
+    Game -> Round : new Round(...)
+
+    Test -> Player : getHand()
+    Test -> Player : getName()
+    
+    loop while !round.isOver()
+        Test -> Round : getCurrentPlayer()
+        Test -> Player : getHand()
+        Test -> Player : playCard(0, board, "melee")
+        Player -> Card : playCard(...)
+        Card -> Board : addCardToPlayerField(Unit, Player)
+        activate Card
+
+        alt card instanceof Unit
+            Card -> Unit : getName(), getScore()
+            Board -> Board : getPlayerScore(current)
+            Board --> Test
+            Test -> Logger : info("jugó una carta de UNIDAD...")
+        else card instanceof Special
+            Card -> Special : getName()
+            Special -> Board : applyInBoard(...)
+            Board -> Board : getPlayerScore(current)
+            Test -> Logger : info("jugó una carta ESPECIAL...")
+        else
+            Test -> Logger : info("jugó una carta desconocida")
+        end
+        deactivate Card
+
+        Test -> Round : nextTurn()
+    end
+
+    Test -> Board : getPlayerScore(player1)
+    Test -> Board : getPlayerScore(player2)
+    Test -> Round : roundWinner()
+    Test -> Logger : info("Puntaje final de la ronda...")
+    Test -> Logger : info("Fin de la ronda...")
+end
+
+Test -> Game : getWinner()
+Game -> Player : getName()
+Test -> Logger : info("El ganador de la partida es...")
+
+@enduml

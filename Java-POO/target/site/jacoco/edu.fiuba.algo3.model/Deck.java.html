@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Deck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tp2</a> &gt; <a href="index.source.html" class="el_package">edu.fiuba.algo3.model</a> &gt; <span class="el_source">Deck.java</span></div><h1>Deck.java</h1><pre class="source lang-java linenums">package edu.fiuba.algo3.model;
+
+import edu.fiuba.algo3.model.Card.Card;
+import edu.fiuba.algo3.model.Card.Special.Special;
+import edu.fiuba.algo3.model.Card.Unit.Unit;
+
+<span class="fc" id="L7">public class Deck extends CardsContainer{</span>
+    public static final int MINIMUMNUMBERUNITS = 15;
+    public static final int MINIMUMNUMBERSPECIAL = 5;
+
+    public Card draw() {
+<span class="nc bnc" id="L12" title="All 2 branches missed.">        return cards.isEmpty() ? null : cards.remove(0);</span>
+    }
+
+    @Override
+    public void validate(){
+<span class="nc" id="L17">        int unitCounter = 0;</span>
+<span class="nc" id="L18">        int specialCounter = 0;</span>
+
+<span class="nc bnc" id="L20" title="All 2 branches missed.">        for (Card card : cards) {</span>
+<span class="nc bnc" id="L21" title="All 2 branches missed.">            if( card instanceof Special) specialCounter++;</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">            if( card instanceof Unit) unitCounter++;</span>
+<span class="nc" id="L23">        }</span>
+<span class="nc" id="L24">        meetsMinimumNumberCards(unitCounter, specialCounter);</span>
+<span class="nc" id="L25">    }</span>
+    public void meetsMinimumNumberCards (int unitCounter ,int specialCounter){
+
+<span class="nc bnc" id="L28" title="All 2 branches missed.">        if(unitCounter &lt; MINIMUMNUMBERUNITS){</span>
+<span class="nc" id="L29">            throw new InvalidDeck(&quot;insufficient number of cards of the unit type&quot;);</span>
+        }
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        if(specialCounter &lt; MINIMUMNUMBERSPECIAL){</span>
+<span class="nc" id="L32">            throw new InvalidDeck(&quot;insufficient number of special type cards&quot;);</span>
+        }
+<span class="nc" id="L34">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.2.201808211720</span></div></body></html>
